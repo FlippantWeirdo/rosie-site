@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-24T19:28:54Z",
+  "title": "Design System: Rosie landing site",
+  "extensions": {
+    "colorMeta": {
+      "brand-red": { "role": "primary", "displayName": "Rosie red" },
+      "deep-burgundy": { "role": "primary", "displayName": "Deep burgundy" },
+      "rose-orange": { "role": "secondary", "displayName": "Rose orange" },
+      "heading-ink": { "role": "neutral", "displayName": "Heading ink" },
+      "blush-surface": { "role": "neutral", "displayName": "Blush surface" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Hero display", "purpose": "Short, centered first-viewport statement." },
+      "headline": { "displayName": "Section heading", "purpose": "Major content section introductions." },
+      "body": { "displayName": "Narrative body", "purpose": "Feature explanations." },
+      "label": { "displayName": "Compact label", "purpose": "Navigation, actions, and diagram text." }
+    },
+    "shadows": [
+      { "name": "phone", "value": "0 27px 65px rgba(34,11,17,.27)", "purpose": "Lift the real app screenshot above its background." },
+      { "name": "source-pill", "value": "0 10px 29px rgba(63,25,41,.13)", "purpose": "Separate source labels from the red bloom." }
+    ],
+    "motion": [
+      { "name": "button-hover", "value": "transform 0.2s ease", "purpose": "Small upward hover shift; removed for reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "wide-adjust", "value": "1080px" },
+      { "name": "mobile-nav", "value": "800px" },
+      { "name": "single-column", "value": "600px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Hero button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Compact dark action on the red hero field.",
+      "html": "<a class=\"ds-button\" href=\"#\">Get Rosie ↗</a>",
+      "css": ".ds-button{display:inline-flex;align-items:center;gap:20px;padding:11px 21px;border-radius:999px;background:#17090c;color:#fff;font:600 11px Inter,sans-serif;text-decoration:none;transition:transform .2s ease}.ds-button:hover{transform:translateY(-2px)}.ds-button:focus-visible{outline:3px solid #c44727;outline-offset:4px}"
+    },
+    {
+      "name": "Source pill",
+      "kind": "chip",
+      "refersTo": "source-pill",
+      "description": "A white label naming one type of information someone can add to Rosie.",
+      "html": "<span class=\"ds-source\"><strong>Period dates</strong><small>Start with a date</small></span>",
+      "css": ".ds-source{display:inline-grid;gap:3px;min-width:190px;padding:13px 18px;border-radius:999px;background:#fff;box-shadow:0 10px 29px rgba(63,25,41,.13);font-family:Inter,sans-serif}.ds-source strong{color:#1a2138;font-size:13px}.ds-source small{color:#5c5c5c;font-size:11px}"
+    },
+    {
+      "name": "Navigation action",
+      "kind": "nav",
+      "description": "White button at the end of the dark hero navigation.",
+      "html": "<a class=\"ds-nav-action\" href=\"#\">Get the app ↗</a>",
+      "css": ".ds-nav-action{display:inline-flex;padding:12px 20px;border-radius:999px;background:#fff;color:#250c12;font:600 11px Inter,sans-serif;text-decoration:none}.ds-nav-action:hover{text-decoration:underline}.ds-nav-action:focus-visible{outline:3px solid #c44727;outline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Rosie orbit",
+    "overview": "A genuine Rosie screen sits inside a warm burgundy-to-white bloom, surrounded by the information people choose to log. The rest of the page is calm and mostly flat so the real app screens lead.",
+    "keyCharacteristics": ["Real app screens explain the product", "Deep red fields alternate with white and blush", "EB Garamond voice with compact Inter labels"],
+    "rules": [{ "name": "The Rosie Red Rule", "body": "Use red as the brand field or a meaningful action/phase accent; preserve the app's coral and peach meanings in cycle diagrams.", "section": "colors" }],
+    "dos": ["Do keep the real app screen and source labels in the hero.", "Do label cycle and fertility dates as estimates.", "Do use Rosie red, the rose mark, and the bundled fonts across future sections."],
+    "donts": ["Don't advertise Chat or live store downloads until those destinations exist.", "Don't import the violet palette, survey, receipt, demo CTA, or sign-in navigation from the inspiration brief.", "Don't suggest moods, symptoms, and diary notes are used to calculate cycle predictions; the logged period history drives those estimates."]
+  }
+}

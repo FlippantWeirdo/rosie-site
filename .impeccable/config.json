@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-12T21:28:08.838Z",
+        "reason": "Rosie design system: DESIGN.md and ROSIE_DESIGN_TOKENS.md specify the app's bundled Inter for compact UI and calendar details, with EB Garamond for headings and body copy."
+      }
+    ]
+  }
+}
