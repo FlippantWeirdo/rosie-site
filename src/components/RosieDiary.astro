@@ -1,0 +1,68 @@
+---
+const moods = [
+  { emoji: '🙂', label: 'Calm' },
+  { emoji: '😐', label: 'Neutral' },
+  { emoji: '😩', label: 'Drained' },
+  { emoji: '😪', label: 'Sleepy' },
+];
+
+const symptoms = [
+  { label: 'Headache', level: 1, description: 'Mild' },
+  { label: 'Cramps', level: 0, description: 'None' },
+];
+---
+
+<section class="story-section diary-section" id="diary" aria-labelledby="diary-title">
+  <div class="section-wrap diary-layout">
+    <header class="diary-copy">
+      <h2 id="diary-title">Room for<br />how you feel.</h2>
+      <p>Some days need a quick mood check-in. Others need a few words. Keep diary notes, moods, and symptoms beside your cycle history.</p>
+    </header>
+    <div class="diary-art" data-scene>
+      <article class="diary-sheet" aria-label="Sample diary entry">
+        <div class="diary-sheet-heading">
+          <span class="diary-sheet-title">Diary</span>
+          <span class="sample-label">Sample entry</span>
+        </div>
+        <div class="diary-entry">
+          <time datetime="2026-09-21"><strong>21</strong><span>Sep</span></time>
+          <div>
+            <h3>A slower morning</h3>
+            <p>Made tea, opened the window, and took a walk at lunch. I’d like to make more room for mornings like this.</p>
+          </div>
+        </div>
+      </article>
+      <div class="diary-logs">
+        <fieldset class="diary-mood" aria-describedby="mood-demo">
+          <legend>How are you feeling?</legend>
+          <div class="diary-moods">
+            {moods.map(({ emoji, label }, index) => (
+              <label class="mood-option">
+                <input type="radio" name="sample-mood" value={label} checked={index === 0} />
+                <span aria-hidden="true">{emoji}</span>
+                <span>{label}</span>
+              </label>
+            ))}
+          </div>
+          <p id="mood-demo">Try a mood in this example.</p>
+        </fieldset>
+        <div class="diary-symptoms">
+          <h3>Symptoms</h3>
+          <dl>
+            {symptoms.map(({ label, level, description }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>
+                  <span class="symptom-level" aria-hidden="true">
+                    {[1, 2, 3].map((segment) => <span class:list={{ filled: segment <= level }} />)}
+                  </span>
+                  <span>{description}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

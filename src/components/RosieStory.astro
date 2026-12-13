@@ -1,0 +1,242 @@
+---
+import '../styles/story.css';
+import bloom from '../assets/hero-bloom.webp';
+import mark from '../assets/roseSvg.svg?url';
+import appStoreIcon from '../assets/store-icons/appstore.svg?url';
+import googlePlayIcon from '../assets/store-icons/googleplay.svg?url';
+import RosieCalendar from './RosieCalendar.astro';
+import RosieDiary from './RosieDiary.astro';
+
+const steps = [
+  {
+    title: 'Start with a date',
+    copy: 'Log when your period began. Add more history when you have it.',
+  },
+  {
+    title: 'See where you are',
+    copy: 'Rosie uses those dates to show your cycle day, estimated phase, and what may be coming next.',
+  },
+  {
+    title: 'Keep the details',
+    copy: 'Make a note of moods, symptoms, or anything you’d like to remember about the day.',
+  },
+];
+
+const journeys = [
+  {
+    id: 'track',
+    name: 'Track my cycle',
+    copy: 'See your cycle day, phase, and estimated next period.',
+  },
+  {
+    id: 'conceive',
+    name: 'Try to conceive',
+    copy: 'See an estimated fertile-window summary with clear limits.',
+  },
+  {
+    id: 'pregnancy',
+    name: 'Pregnancy',
+    copy: 'Follow your pregnancy by week using the dates you enter.',
+  },
+];
+
+const questions = [
+  {
+    question: 'What does Rosie use to estimate my cycle?',
+    answer: 'Rosie uses the period dates you log. Until there is enough history to calculate an average, it uses a 28-day cycle estimate.',
+  },
+  {
+    question: 'Can Rosie confirm ovulation or pregnancy?',
+    answer: 'No. Fertility and cycle timing are estimates. Rosie cannot confirm ovulation or pregnancy, and its estimates should not be used as contraception.',
+  },
+  {
+    question: 'What can I record besides period dates?',
+    answer: 'You can log flow, moods, symptoms, and diary notes. In the pregnancy journey, you can enter pregnancy dates for a week-by-week summary.',
+  },
+];
+---
+
+<section class="story-section how" id="how-it-works" aria-labelledby="how-title">
+  <div class="section-wrap">
+    <header class="how-heading">
+      <h2 id="how-title">It starts with a date.</h2>
+      <p>Give Rosie the dates you know. It does the counting, so you can focus on what you notice day to day.</p>
+    </header>
+    <div class="how-route" data-scrub="process">
+      <svg class="how-thread" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 55 C90 55 150 25 220 25 S335 115 600 115 S936 36 990 36 S1110 68 1200 68" pathLength="1" />
+        <path class="how-thread-ink" d="M0 55 C90 55 150 25 220 25 S335 115 600 115 S936 36 990 36 S1110 68 1200 68" pathLength="1" />
+      </svg>
+      <ol class="how-steps" role="list">
+        {steps.map((step, index) => (
+          <li class={`how-step how-step-${index + 1}`}>
+            <div class="step-preview">
+              {index === 0 && (
+                <div class="step-period">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M8 3v3m8-3v3M4 9h16M5 5h14v15H5z" /></svg>
+                  <span><small>Period started</small><strong>15 September</strong></span>
+                </div>
+              )}
+              {index === 1 && (
+                <div class="step-phase">
+                  <span class="step-dial" aria-hidden="true">10</span>
+                  <span><small>Cycle day 10</small><strong>Follicular phase</strong></span>
+                </div>
+              )}
+              {index === 2 && (
+                <div class="step-entry">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM14 3v4h4M9 12h6M9 16h6" /></svg>
+                  <span><small>Diary</small><strong>A slower morning</strong></span>
+                </div>
+              )}
+            </div>
+            <h3>{step.title}</h3>
+            <p>{step.copy}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="story-section cycle-scene" id="cycle" aria-labelledby="cycle-title">
+  <div class="section-wrap">
+    <header class="cycle-heading">
+      <h2 id="cycle-title">Where am I <em>today?</em></h2>
+      <p>See your cycle day, estimated phase, and upcoming dates at a glance, all from the period dates you log.</p>
+    </header>
+    <figure class="cycle-figure">
+      <div class="cycle-orbit" data-scene>
+        <div class="cycle-light" aria-hidden="true"></div>
+        <svg class="cycle-tracks" viewBox="0 0 900 360" preserveAspectRatio="none" aria-hidden="true">
+          <ellipse cx="450" cy="180" rx="421" ry="109" transform="rotate(-8 450 180)" />
+          <ellipse cx="450" cy="180" rx="324" ry="124" transform="rotate(13 450 180)" />
+          <path class="cycle-orbit-glint" d="M35 230 C180 342 747 241 864 123" pathLength="1" />
+        </svg>
+        <div class="cycle-reading">
+          <div class="cycle-dial">
+            <svg viewBox="0 0 216 216" aria-hidden="true">
+              <defs><linearGradient id="cycle-arc" x2="0.3" y2="1"><stop stop-color="#741525" /><stop offset="1" stop-color="#c94c45" /></linearGradient></defs>
+              <circle cx="108" cy="108" r="89" fill="none" stroke="#f9efec" stroke-width="1.5" />
+              <circle cx="108" cy="108" r="72" fill="none" stroke="#f2e1e1" stroke-width="11" />
+              <circle class="cycle-progress" cx="108" cy="108" r="72" fill="none" stroke="url(#cycle-arc)" stroke-width="11" stroke-linecap="round" pathLength="26" stroke-dasharray="26" stroke-dashoffset="16" transform="rotate(-90 108 108)" />
+            </svg>
+            <div class="cycle-day"><span>Cycle day</span><strong>10</strong></div>
+          </div>
+          <p>Follicular phase</p>
+        </div>
+        <dl class="cycle-estimates">
+          <div class="estimate-start">
+            <dt>Estimated fertile window</dt>
+            <dd>Opens 21 Sep</dd>
+          </div>
+          <div class="estimate-end">
+            <dt>Estimated next period</dt>
+            <dd>11 Oct</dd>
+          </div>
+        </dl>
+      </div>
+      <figcaption>Example based on a 26-day cycle</figcaption>
+    </figure>
+    <a class="story-link" href="#calendar">Explore the calendar <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<RosieCalendar />
+<RosieDiary />
+
+<section class="story-section journeys-section" id="journeys" aria-labelledby="journeys-title">
+  <div class="section-wrap journey-layout">
+    <header class="journey-copy">
+      <h2 id="journeys-title">Your focus can change.</h2>
+    </header>
+    <div class="journey-timeline" data-journey-timeline>
+      <p class="journey-timeline-intro">Explore how Rosie supports each focus.</p>
+      <fieldset class="journey-picker" aria-label="Journey timeline steps">
+        <ol class="journey-options" role="list">
+          {journeys.map((journey, index) => (
+            <li class="journey-step">
+              <label class="journey-option">
+                <input type="radio" name="rosie-journey" id={`journey-${journey.id}`} checked={index === 0} aria-describedby={`journey-description-${journey.id}`} />
+                <svg class="journey-marker" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" class="journey-marker-track" />
+                  <circle cx="12" cy="12" r="9" class="journey-marker-progress" data-journey-progress pathLength="1" transform="rotate(-90 12 12)" />
+                  <circle cx="12" cy="12" r="3" class="journey-marker-dot" />
+                </svg>
+                <span>{journey.name}</span>
+              </label>
+            </li>
+          ))}
+        </ol>
+      </fieldset>
+    </div>
+    <div class="journey-stage" id="journey-stage">
+      {journeys.map((journey) => (
+        <div class="journey-panel" data-journey={journey.id}>
+          {journey.id === 'track' && (
+            <div class="journey-art journey-cycle" role="img" aria-label="Sample reading, Cycle day 10">
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <circle cx="100" cy="100" r="94" />
+                <circle cx="100" cy="100" r="77" />
+                <circle class="journey-arc" cx="100" cy="100" r="77" pathLength="1" transform="rotate(-90 100 100)" />
+              </svg>
+              <span aria-hidden="true"><small>Cycle day</small><strong>10</strong></span>
+            </div>
+          )}
+          {journey.id === 'conceive' && (
+            <div class="journey-art journey-window">
+              <span class="sample-label">Estimated fertile window</span>
+              <div class="window-days" role="group" aria-label="Sample dates, 24 to 27 September">
+                <span>24</span><span>25</span><span>26</span><span>27</span>
+              </div>
+              <span>September</span>
+            </div>
+          )}
+          {journey.id === 'pregnancy' && (
+            <div class="journey-art journey-weeks">
+              <div class="week-context"><span>Sample pregnancy reading</span><strong>Week 12</strong></div>
+              <div class="week-scale" aria-hidden="true"><span>11</span><span>12</span><span>13</span></div>
+            </div>
+          )}
+          <p id={`journey-description-${journey.id}`}>{journey.copy}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/rosie-journeys';
+</script>
+
+<section class="story-section questions" id="questions" aria-labelledby="questions-title">
+  <div class="section-wrap questions-layout">
+    <h2 id="questions-title">A few good <em>questions.</em></h2>
+    <div class="faq-list">
+      {questions.map(({ question, answer }) => (
+        <details>
+          <summary>{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="story-section download" id="download" data-scene data-scrub="ambient" style={`--closing-bloom: url('${bloom.src}')`} aria-labelledby="download-title">
+  <div class="section-wrap download-inner">
+    <span class="download-mark"><img src={mark} alt="" width="35" height="35" /></span>
+    <h2 id="download-title">Make room for <em>your own rhythm.</em></h2>
+    <p>Rosie is being prepared for iPhone and Android. Store links will appear here when the app is available.</p>
+    <div class="store-row" aria-label="App Store and Google Play links coming soon">
+      <span class="store-badge">
+        <img src={appStoreIcon} alt="" width="25" height="25" />
+        <span><strong>App Store</strong><small>Coming soon</small></span>
+      </span>
+      <span class="store-badge">
+        <img src={googlePlayIcon} alt="" width="25" height="25" />
+        <span><strong>Google Play</strong><small>Coming soon</small></span>
+      </span>
+    </div>
+  </div>
+</section>

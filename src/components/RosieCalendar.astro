@@ -1,0 +1,71 @@
+---
+const views = [
+  { id: 'logged', title: 'Logged period', dates: '15–21 September', detail: 'The solid band marks period days entered in Rosie.' },
+  { id: 'fertile', title: 'Estimated fertile window', dates: '25–26 September', detail: 'The lighter band highlights the upcoming days in this example’s estimated fertile window.' },
+  { id: 'ovulation', title: 'Estimated ovulation', dates: '26 September', detail: 'The heart marks an estimate based on period history.' },
+];
+
+const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const weeks = [
+  { start: 14, ranges: [{ type: 'logged', columns: '2 / 8' }] },
+  { start: 21, ranges: [{ type: 'logged', columns: '1 / 2' }, { type: 'fertile', columns: '5 / 7' }] },
+];
+---
+
+<section class="story-section calendar-section" id="calendar" aria-labelledby="calendar-title">
+  <div class="section-wrap">
+    <header class="calendar-copy">
+      <h2 id="calendar-title">Dates in context.</h2>
+      <p>See the days you logged alongside the days Rosie estimates. If your dates change, you can edit your period history.</p>
+    </header>
+    <div class="calendar-example" data-scene>
+      <fieldset class="calendar-controls">
+        <legend>Explore the sample dates</legend>
+        <div class="calendar-options">
+          {views.map(({id, title}, index) => (
+            <label class="calendar-option">
+              <input type="radio" name="calendar-view" value={id} checked={index === 0} aria-describedby={`calendar-detail-${id}`} />
+              <span class={`calendar-swatch ${id}`} aria-hidden="true">
+                {id === 'ovulation' && <svg viewBox="0 0 24 24"><path d="M12 21s-9-5.4-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.6-9 12-9 12Z" /></svg>}
+              </span>
+              <span>{title}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <figure class="calendar-sheet">
+        <figcaption>
+          <span class="calendar-month">September 2026</span>
+          <span class="sample-label">Sample calendar</span>
+        </figcaption>
+        <div class="calendar-grid" role="table" aria-label="Two weeks in September 2026">
+          <div class="calendar-weekday" role="row">
+            {weekdays.map((day) => <span role="columnheader" aria-label={day}>{day.slice(0, 1)}</span>)}
+          </div>
+          {weeks.map(({start, ranges}) => (
+            <div class="calendar-week" role="row">
+              {ranges.map(({type, columns}) => <span class={`calendar-range ${type}`} style={`--columns: ${columns}`} aria-hidden="true" />)}
+              {weekdays.map((_, index) => {
+                const day = start + index;
+                const logged = day >= 15 && day <= 21;
+                const fertile = day === 25 || day === 26;
+                return (
+                  <span class:list={['calendar-day', { logged, fertile, ovulation: day === 26, today: day === 24 }]} style={`--column: ${index + 1}`} role="cell" aria-label={`${day}${logged ? ', logged period' : ''}${fertile ? ', estimated fertile window' : ''}${day === 26 ? ', estimated ovulation' : ''}`}>
+                    <span>{day}</span>
+                    {day === 26 && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-9-5.4-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.6-9 12-9 12Z" /></svg>}
+                  </span>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+        <div class="calendar-details">
+          {views.map(({id, dates, detail}) => (
+            <p id={`calendar-detail-${id}`} data-calendar-detail={id}><strong>{dates}</strong> {detail}</p>
+          ))}
+        </div>
+      </figure>
+    </div>
+    <p class="calendar-note">Rosie’s cycle and fertility dates are estimates, not confirmations of biological events.</p>
+  </div>
+</section>
