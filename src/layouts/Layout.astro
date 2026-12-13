@@ -2,22 +2,33 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#21080e" />
+		<meta name="description" content="Meet Rosie, the mobile app for understanding your cycle and keeping track of how you feel." />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>Rosie — your cycle, a little clearer</title>
 	</head>
 	<body>
 		<slot />
 	</body>
 </html>
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+<style is:global>
+	@font-face { font-family: 'EB Garamond'; src: url('/fonts/EBGaramond-Regular.ttf') format('truetype'); font-style: normal; font-weight: 400; font-display: swap; }
+	@font-face { font-family: 'EB Garamond'; src: url('/fonts/EBGaramond-Medium.ttf') format('truetype'); font-style: normal; font-weight: 500; font-display: swap; }
+	@font-face { font-family: 'EB Garamond'; src: url('/fonts/EBGaramond-SemiBold.ttf') format('truetype'); font-style: normal; font-weight: 600; font-display: swap; }
+	@font-face { font-family: 'EB Garamond'; src: url('/fonts/EBGaramond-Bold.ttf') format('truetype'); font-style: normal; font-weight: 700; font-display: swap; }
+	@font-face { font-family: Inter; src: url('/fonts/Inter-Regular.ttf') format('truetype'); font-style: normal; font-weight: 400; font-display: swap; }
+	@font-face { font-family: Inter; src: url('/fonts/Inter-Medium.ttf') format('truetype'); font-style: normal; font-weight: 500; font-display: swap; }
+	@font-face { font-family: Inter; src: url('/fonts/Inter-SemiBold.ttf') format('truetype'); font-style: normal; font-weight: 600; font-display: swap; }
+	:root { color-scheme: light; font-family: 'EB Garamond', Georgia, serif; color: #1a2138; background: #fff; scroll-behavior: smooth; }
+	* { box-sizing: border-box; }
+	html, body { margin: 0; min-width: 320px; }
+	button, a { -webkit-tap-highlight-color: transparent; }
+	button { font: inherit; }
+	a { color: inherit; }
+	::selection { background: #eec3bf; color: #1a2138; }
+	:focus-visible { outline: 3px solid #c44727; outline-offset: 4px; }
+	@media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
 </style>
